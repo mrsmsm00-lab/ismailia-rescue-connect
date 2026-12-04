@@ -44,8 +44,45 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+// Old WordPress-era pages that were thin copies of the homepage or article list.
+// Keys and values are decoded paths with a trailing slash.
+const LEGACY_REDIRECTS: Record<string, string> = {
+  "/ونش-انقاذ/": "/",
+  "/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما/": "/",
+  "/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي/": "/",
+  "/اقرب-ونش-انقاذ-من-موقعى/": "/articles/share-location-for-tow/",
+  "/category/uncategorized/": "/articles/",
+};
+
+/**
+ * Permanent (301) redirects, answered before the app runs:
+ * - legacy URLs to the page that replaced them;
+ * - page URLs without a trailing slash to the slashed form the router uses
+ *   (the router itself would answer 307, which search engines treat as temporary).
+ */
+function permanentRedirect(request: Request): Response | undefined {
+  if (request.method !== "GET" && request.method !== "HEAD") return undefined;
+  const url = new URL(request.url);
+  let path: string;
+  try {
+    path = decodeURIComponent(url.pathname);
+  } catch {
+    return undefined;
+  }
+  const legacyTarget = LEGACY_REDIRECTS[path.endsWith("/") ? path : path + "/"];
+  let location: string | undefined;
+  if (legacyTarget) location = legacyTarget;
+  else if (!path.endsWith("/") && !path.startsWith("/_") && !/\.[a-z0-9]+$/i.test(path)) location = url.pathname + "/";
+  if (!location) return undefined;
+  // Relative Location: the app sits behind a proxy, so request.url's host may be internal.
+  location += url.search;
+  return new Response(null, { status: 301, headers: { location } });
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const redirect = permanentRedirect(request);
+    if (redirect) return redirect;
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

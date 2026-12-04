@@ -1,7 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { MapPin, Phone } from "lucide-react";
+import { ArrowLeft, MapPin, Phone } from "lucide-react";
 import { Article, CtaBanner, FeatureGrid, Section } from "../components/Sections";
 import { areaBySlug, areas, phoneFor, regionLabel } from "../lib/areas";
+import { articlesForArea } from "../lib/area-articles";
 import { SITE, tel, wa } from "../lib/site";
 import { BreadcrumbStructuredData, homeBreadcrumb } from "../components/BreadcrumbStructuredData";
 
@@ -15,7 +16,9 @@ export const Route = createFileRoute("/area/$slug")({
     const a = loaderData?.area;
     if (!a) return { meta: [{ title: "منطقة غير موجودة | ونش العمار" }] };
     const p = phoneFor(a.region);
-    const title = `ونش انقاذ ${a.name} 24 ساعة — رقم ${p} | ونش العمار`;
+    // Keep titles short enough to show in full on Google (~60 characters).
+    const full = `ونش انقاذ ${a.name} 24 ساعة — رقم ${p} | ونش العمار`;
+    const title = full.length <= 60 ? full : `ونش انقاذ ${a.name} 24 ساعة | ونش العمار`;
     const desc = `ونش انقاذ سيارات في ${a.name} على مدار 24 ساعة. أسرع وصول وأفضل سعر لسحب ونقل السيارات. اتصل ${p}.`;
     return {
       meta: [
@@ -42,6 +45,7 @@ function AreaPage() {
   const { area: a } = Route.useLoaderData();
   const p = phoneFor(a.region);
   const related = areas.filter((x) => x.region === a.region && x.slug !== a.slug);
+  const areaArticles = articlesForArea(a.slug);
   return (
     <>
       <BreadcrumbStructuredData items={[
@@ -93,6 +97,20 @@ function AreaPage() {
         <p><strong>ما رقم ونش انقاذ {a.name}؟</strong> اتصل على {p} أو راسلنا واتساب وأرسل موقعك.</p>
         <p><strong>هل الخدمة متاحة ليلًا؟</strong> نعم، نعمل 24 ساعة طوال أيام الأسبوع.</p>
       </Article>
+
+      {areaArticles.length > 0 && (
+        <Section title={`مقالات وأدلة عن ${a.name}`} subtitle="نصائح عملية قبل وأثناء طلب الونش في المنطقة والطرق القريبة منها.">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {areaArticles.map((item) => (
+              <Link key={item.slug} to="/articles/$slug/" params={{ slug: item.slug }} className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary">
+                <span className="text-xs font-bold text-primary">{item.keyword}</span>
+                <p className="mt-2 font-bold leading-7 text-foreground">{item.title}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-primary">اقرأ المقال <ArrowLeft className="h-4 w-4" /></span>
+              </Link>
+            ))}
+          </div>
+        </Section>
+      )}
 
       <FeatureGrid />
 

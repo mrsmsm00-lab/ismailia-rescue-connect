@@ -11,11 +11,6 @@ const staticPaths = [
   "/10oframadan/",
   "/areas/",
   "/ahmed-abou-mousalem-winch/",
-  "/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما/",
-  "/ونش-انقاذ/",
-  "/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي/",
-  "/اقرب-ونش-انقاذ-من-موقعى/",
-  "/category/uncategorized/",
 ];
 
 const xmlEscape = (value: string) =>
@@ -38,9 +33,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/fleet/",
           "/videos/",
           ...["rescue-service-august-2026", "rescue-service-september-2026"].map((slug) => `/videos/${slug}/`),
-          ...Array.from({ length: Math.max(0, Math.ceil(94 / 20) - 1) }, (_, index) => `/gallery/page${index + 2}/`),
-          ...Array.from({ length: 94 }, (_, index) => `/gallery/fleet-${String(index + 1).padStart(3, "0")}/`),
-          ...Array.from({ length: Math.max(0, Math.ceil(articles.length / 20) - 1) }, (_, index) => `/articles/page${index + 2}/`),
+          // Single-photo gallery pages and list pages 2+ are noindex, so they stay out of the sitemap.
           ...articles.filter((article) => typeof article.slug === "string" && article.slug.trim()).map((article) => `/articles/${article.slug}/`),
         ];
 

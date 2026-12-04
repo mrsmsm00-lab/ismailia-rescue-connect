@@ -247,7 +247,14 @@ sections:[
 
  ];
 
-export const articles: LocalArticle[] = [...manualArticles, ...additionalArticles];
+// Last date each hand-written article's text changed (from git history).
+const MANUAL_UPDATED_AT: Record<string, string> = { "winch-june-30-axis-breakdown-safety-guide": "2026-10-11" };
+const datedManualArticles = manualArticles.map((article) => ({
+  ...article,
+  updatedAt: article.updatedAt ?? MANUAL_UPDATED_AT[article.slug] ?? "2026-10-09",
+}));
+
+export const articles: LocalArticle[] = [...datedManualArticles, ...additionalArticles];
 
 export function getArticle(slug: string) {
   return articles.find((article) => article.slug === slug);

@@ -87,6 +87,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "ونش إنقاذ سيارات 24 ساعة في الإسماعيلية ومحور 30 يونيو والعاشر من رمضان — أسرع ونش إنقاذ يصل إليك أينما كنت.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "ونش العمار" },
+      { property: "og:locale", content: "ar_EG" },
+      // Default share image; pages with their own og:image override it.
+      { property: "og:image", content: "https://winchismailia.com/winch-logo.png" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
     ],

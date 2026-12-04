@@ -4,6 +4,7 @@ import { Article, CtaBanner } from "../components/Sections";
 import { getArticle, articles } from "../lib/articles";
 import { SITE } from "../lib/site";
 import { ArticleStructuredData } from "../components/ArticleStructuredData";
+import { areaForArticle, relatedArticles } from "../lib/area-articles";
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
@@ -13,22 +14,41 @@ export const Route = createFileRoute("/articles/$slug")({
     if (!article) throw notFound();
     return { article, page: 1 };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      { title: loaderData?.article?.seoTitle ?? "مقالات ونش العمار" },
-      { name: "description", content: loaderData?.article?.description ?? "مقالات ونصائح إنقاذ السيارات من ونش العمار." },
-      { name: "keywords", content: loaderData?.article?.keyword ?? "ونش إنقاذ الإسماعيلية" },
-      { property: "og:type", content: "article" },
-      { property: "og:title", content: loaderData?.article?.seoTitle ?? "مقالات ونش العمار" },
-      { property: "og:description", content: loaderData?.article?.description ?? "مقالات ونصائح إنقاذ السيارات." },
-      ...(loaderData?.article?.cover ? [{ property: "og:image", content: absoluteUrl(loaderData.article.cover) }] : []),
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "robots", content: "index, follow, max-image-preview:large" },
-    ],
-    links: loaderData?.article
-      ? [{ rel: "canonical", href: SITE.domain + "/articles/" + loaderData.article.slug + "/" }]
-      : [{ rel: "canonical", href: SITE.domain + "/articles/page" + (loaderData?.page ?? 2) + "/" }],
-  }),
+  head: ({ loaderData }) => {
+    const article = loaderData?.article;
+    if (!article) {
+      // Article list pages 2, 3, … need their own title and description.
+      const page = loaderData?.page ?? 2;
+      const title = `مقالات ونش العمار — الصفحة ${page}`;
+      const description = `الصفحة ${page} من مقالات ونش العمار: أدلة عملية عن إنقاذ وسحب السيارات في الإسماعيلية والعاشر من رمضان ومحور 30 يونيو.`;
+      return {
+        meta: [
+          { title },
+          { name: "description", content: description },
+          { property: "og:type", content: "website" },
+          { property: "og:title", content: title },
+          { property: "og:description", content: description },
+          { name: "robots", content: "noindex, follow" },
+        ],
+        links: [{ rel: "canonical", href: SITE.domain + "/articles/page" + page + "/" }],
+      };
+    }
+    return {
+      meta: [
+        { title: article.seoTitle },
+        { name: "description", content: article.description },
+        { name: "keywords", content: article.keyword },
+        { property: "og:type", content: "article" },
+        { property: "og:title", content: article.seoTitle },
+        { property: "og:description", content: article.description },
+        { property: "og:image", content: absoluteUrl(article.cover) },
+        ...(article.updatedAt ? [{ property: "article:modified_time", content: article.updatedAt }] : []),
+        { name: "twitter:card", content: "summary_large_image" },
+        { name: "robots", content: "index, follow, max-image-preview:large" },
+      ],
+      links: [{ rel: "canonical", href: SITE.domain + "/articles/" + article.slug + "/" }],
+    };
+  },
   component: ArticlePage,
 });
 
@@ -73,7 +93,8 @@ function ArticlePage() {
       </>
     );
   }
-  const related = articles.filter((item) => item.slug !== article.slug && item.keyword !== article.keyword).slice(0, 4);
+  const related = relatedArticles(article.slug);
+  const area = areaForArticle(article.slug);
 
   return (
     <>
@@ -88,7 +109,11 @@ function ArticlePage() {
         <div className="mx-auto max-w-4xl px-4 py-12">
           <Link to="/articles/" className="inline-flex items-center gap-2 text-sm font-bold text-primary"><ArrowRight className="h-4 w-4" /> كل المقالات</Link>
           <div className="mt-6 flex flex-wrap gap-3 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> الإسماعيلية والمناطق المحيطة</span>
+            {area ? (
+              <Link to="/area/$slug/" params={{ slug: area.slug }} className="inline-flex items-center gap-1 font-bold text-primary"><MapPin className="h-3 w-3" /> ونش انقاذ {area.name}</Link>
+            ) : (
+              <span className="inline-flex items-center gap-1"><MapPin className="h-3 w-3" /> الإسماعيلية والمناطق المحيطة</span>
+            )}
             <span className="inline-flex items-center gap-1"><Clock className="h-3 w-3" /> دليل عملي للسائقين</span>
             {article.updatedAt && <span>آخر تحديث: <time dateTime={article.updatedAt}>{new Date(article.updatedAt + "T00:00:00Z").toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></span>}
           </div>
@@ -123,6 +148,9 @@ function ArticlePage() {
         <section className="mt-12">
           <h2>مقالات ممكن تهمك</h2>
           <ul>{related.map((item) => <li key={item.slug}><Link to="/articles/$slug/" params={{ slug: item.slug }} className="font-bold text-primary">{item.title}</Link></li>)}</ul>
+          {area && (
+            <p>كل تفاصيل الخدمة في المنطقة: <Link to="/area/$slug/" params={{ slug: area.slug }} className="font-bold text-primary">ونش انقاذ {area.name}</Link> — أو تصفح <Link to="/areas/" className="font-bold text-primary">كل مناطق التغطية</Link>.</p>
+          )}
         </section>
       </Article>
       <CtaBanner title="ونش العمار — اطلب المساعدة واتأكد من تفاصيل الخدمة" />
