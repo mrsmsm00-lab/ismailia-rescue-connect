@@ -7,7 +7,7 @@ import { SITE } from "../lib/site";
 export const Route = createFileRoute("/areas")({
   head: () => ({
     meta: [
-      { title: "مناطق تغطية ونش انقاذ الإسماعيلية والعاشر و30 يونيو | ونش العمار" },
+      { title: "مناطق تغطية ونش انقاذ الإسماعيلية والعاشر | ونش العمار" },
       { name: "description", content: "كل مناطق تغطية ونش العمار: مدن الإسماعيلية، العاشر من رمضان، محور 30 يونيو والطرق الرئيسية — خدمة 24 ساعة." },
       { property: "og:title", content: "مناطق تغطية ونش العمار" },
       { property: "og:description", content: "ونش انقاذ في كل مدن الإسماعيلية والعاشر من رمضان ومحور 30 يونيو." },
@@ -22,6 +22,15 @@ export const Route = createFileRoute("/areas")({
 function AreasPage() {
   return (
     <>
+      <section className="border-b border-border bg-gradient-to-b from-primary/10 to-background">
+        <div className="mx-auto max-w-6xl px-4 py-14 text-center">
+          <h1 className="text-3xl font-extrabold text-foreground md:text-5xl">مناطق تغطية ونش العمار</h1>
+          <p className="mx-auto mt-4 max-w-3xl leading-8 text-muted-foreground">
+            ونش إنقاذ وسحب سيارات على مدار 24 ساعة في مدن ومراكز محافظة الإسماعيلية، والعاشر من رمضان، ومحور 30 يونيو،
+            والطرق السريعة بينها. اختار منطقتك عشان تشوف أقرب رقم ليك والطرق والمعالم اللي بنغطيها والمقالات الخاصة بيها.
+          </p>
+        </div>
+      </section>
       {(Object.keys(regionLabel) as Region[]).map((r) => (
         <Section key={r} title={`ونش انقاذ ${regionLabel[r]}`}>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

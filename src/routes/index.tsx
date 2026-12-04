@@ -6,7 +6,7 @@ import { ismailiaAreas, mainRoads, SITE } from "../lib/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ونش إنقاذ الإسماعيلية 24 ساعة – خدمة سحب سيارات سريعة وآمنة | ونش العمار" },
+      { title: "ونش إنقاذ الإسماعيلية 24 ساعة – سحب سيارات سريع | ونش العمار" },
       {
         name: "description",
         content:

@@ -15,14 +15,9 @@ import { Route as R30junRouteImport } from './routes/30jun'
 import { Route as AhmedAbouMousalemWinchRouteImport } from './routes/ahmed-abou-mousalem-winch'
 import { Route as AreasRouteImport } from './routes/areas'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609RouteImport } from './routes/اقرب-ونش-انقاذ-من-موقعى'
-import { Route as Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575RouteImport } from './routes/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-import { Route as Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610RouteImport } from './routes/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-import { Route as Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584RouteImport } from './routes/ونش-انقاذ'
 import { Route as AreaSlugRouteImport } from './routes/area.$slug'
 import { Route as ArticlesIndexRouteImport } from './routes/articles.index'
 import { Route as ArticlesSlugRouteImport } from './routes/articles.$slug'
-import { Route as CategoryUncategorizedRouteImport } from './routes/category.uncategorized'
 import { Route as FleetIndexRouteImport } from './routes/fleet.index'
 import { Route as GalleryIndexRouteImport } from './routes/gallery.index'
 import { Route as GallerySlugRouteImport } from './routes/gallery.$slug'
@@ -59,38 +54,6 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
-const Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route =
-  Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609RouteImport.update(
-    {
-      id: '/اقرب-ونش-انقاذ-من-موقعى',
-      path: '/اقرب-ونش-انقاذ-من-موقعى',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
-const Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route =
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575RouteImport.update(
-    {
-      id: '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما',
-      path: '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
-const Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route =
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610RouteImport.update(
-    {
-      id: '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي',
-      path: '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
-const Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route =
-  Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584RouteImport.update(
-    {
-      id: '/ونش-انقاذ',
-      path: '/ونش-انقاذ',
-      getParentRoute: () => rootRouteImport,
-    } as any,
-  )
 const AreaSlugRoute = AreaSlugRouteImport.update({
   id: '/area/$slug',
   path: '/area/$slug',
@@ -104,11 +67,6 @@ const ArticlesIndexRoute = ArticlesIndexRouteImport.update({
 const ArticlesSlugRoute = ArticlesSlugRouteImport.update({
   id: '/articles/$slug',
   path: '/articles/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CategoryUncategorizedRoute = CategoryUncategorizedRouteImport.update({
-  id: '/category/uncategorized',
-  path: '/category/uncategorized',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FleetIndexRoute = FleetIndexRouteImport.update({
@@ -144,13 +102,8 @@ export interface FileRoutesByFullPath {
   '/ahmed-abou-mousalem-winch': typeof AhmedAbouMousalemWinchRoute
   '/areas': typeof AreasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/اقرب-ونش-انقاذ-من-موقعى': typeof Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route
-  '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route
-  '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route
-  '/ونش-انقاذ': typeof Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route
   '/area/$slug': typeof AreaSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
-  '/category/uncategorized': typeof CategoryUncategorizedRoute
   '/gallery/$slug': typeof GallerySlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -165,13 +118,8 @@ export interface FileRoutesByTo {
   '/ahmed-abou-mousalem-winch': typeof AhmedAbouMousalemWinchRoute
   '/areas': typeof AreasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/اقرب-ونش-انقاذ-من-موقعى': typeof Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route
-  '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route
-  '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route
-  '/ونش-انقاذ': typeof Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route
   '/area/$slug': typeof AreaSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
-  '/category/uncategorized': typeof CategoryUncategorizedRoute
   '/gallery/$slug': typeof GallerySlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/articles': typeof ArticlesIndexRoute
@@ -187,13 +135,8 @@ export interface FileRoutesById {
   '/ahmed-abou-mousalem-winch': typeof AhmedAbouMousalemWinchRoute
   '/areas': typeof AreasRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/اقرب-ونش-انقاذ-من-موقعى': typeof Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route
-  '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route
-  '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي': typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route
-  '/ونش-انقاذ': typeof Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route
   '/area/$slug': typeof AreaSlugRoute
   '/articles/$slug': typeof ArticlesSlugRoute
-  '/category/uncategorized': typeof CategoryUncategorizedRoute
   '/gallery/$slug': typeof GallerySlugRoute
   '/videos/$slug': typeof VideosSlugRoute
   '/articles/': typeof ArticlesIndexRoute
@@ -210,13 +153,8 @@ export interface FileRouteTypes {
     | '/ahmed-abou-mousalem-winch'
     | '/areas'
     | '/sitemap.xml'
-    | '/اقرب-ونش-انقاذ-من-موقعى'
-    | '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-    | '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-    | '/ونش-انقاذ'
     | '/area/$slug'
     | '/articles/$slug'
-    | '/category/uncategorized'
     | '/gallery/$slug'
     | '/videos/$slug'
     | '/articles/'
@@ -231,13 +169,8 @@ export interface FileRouteTypes {
     | '/ahmed-abou-mousalem-winch'
     | '/areas'
     | '/sitemap.xml'
-    | '/اقرب-ونش-انقاذ-من-موقعى'
-    | '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-    | '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-    | '/ونش-انقاذ'
     | '/area/$slug'
     | '/articles/$slug'
-    | '/category/uncategorized'
     | '/gallery/$slug'
     | '/videos/$slug'
     | '/articles'
@@ -252,13 +185,8 @@ export interface FileRouteTypes {
     | '/ahmed-abou-mousalem-winch'
     | '/areas'
     | '/sitemap.xml'
-    | '/اقرب-ونش-انقاذ-من-موقعى'
-    | '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-    | '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-    | '/ونش-انقاذ'
     | '/area/$slug'
     | '/articles/$slug'
-    | '/category/uncategorized'
     | '/gallery/$slug'
     | '/videos/$slug'
     | '/articles/'
@@ -274,13 +202,8 @@ export interface RootRouteChildren {
   AhmedAbouMousalemWinchRoute: typeof AhmedAbouMousalemWinchRoute
   AreasRoute: typeof AreasRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route: typeof Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route: typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route: typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route
-  Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route: typeof Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route
   AreaSlugRoute: typeof AreaSlugRoute
   ArticlesSlugRoute: typeof ArticlesSlugRoute
-  CategoryUncategorizedRoute: typeof CategoryUncategorizedRoute
   GallerySlugRoute: typeof GallerySlugRoute
   VideosSlugRoute: typeof VideosSlugRoute
   ArticlesIndexRoute: typeof ArticlesIndexRoute
@@ -333,34 +256,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/اقرب-ونش-انقاذ-من-موقعى': {
-      id: '/اقرب-ونش-انقاذ-من-موقعى'
-      path: '/اقرب-ونش-انقاذ-من-موقعى'
-      fullPath: '/اقرب-ونش-انقاذ-من-موقعى'
-      preLoaderRoute: typeof Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما': {
-      id: '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-      path: '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-      fullPath: '/ونش-إنقاذ-الإسماعيلية-24-ساعة-ونش-العما'
-      preLoaderRoute: typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي': {
-      id: '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-      path: '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-      fullPath: '/ونش-إنقاذ-الإسماعيلية-رقم-1-في-اسماعيلي'
-      preLoaderRoute: typeof Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610RouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ونش-انقاذ': {
-      id: '/ونش-انقاذ'
-      path: '/ونش-انقاذ'
-      fullPath: '/ونش-انقاذ'
-      preLoaderRoute: typeof Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584RouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/area/$slug': {
       id: '/area/$slug'
       path: '/area/$slug'
@@ -380,13 +275,6 @@ declare module '@tanstack/react-router' {
       path: '/articles/$slug'
       fullPath: '/articles/$slug'
       preLoaderRoute: typeof ArticlesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/category/uncategorized': {
-      id: '/category/uncategorized'
-      path: '/category/uncategorized'
-      fullPath: '/category/uncategorized'
-      preLoaderRoute: typeof CategoryUncategorizedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet/': {
@@ -434,17 +322,8 @@ const rootRouteChildren: RootRouteChildren = {
   AhmedAbouMousalemWinchRoute: AhmedAbouMousalemWinchRoute,
   AreasRoute: AreasRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
-  Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route:
-    Char1575Char1602Char1585Char1576Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Char1605Char1606Char1605Char1608Char1602Char1593Char1609Route,
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route:
-    Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char157724Char1587Char1575Char1593Char1577Char1608Char1606Char1588Char1575Char1604Char1593Char1605Char1575Route,
-  Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route:
-    Char1608Char1606Char1588Char1573Char1606Char1602Char1575Char1584Char1575Char1604Char1573Char1587Char1605Char1575Char1593Char1610Char1604Char1610Char1577Char1585Char1602Char16051Char1601Char1610Char1575Char1587Char1605Char1575Char1593Char1610Char1604Char1610Route,
-  Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route:
-    Char1608Char1606Char1588Char1575Char1606Char1602Char1575Char1584Route,
   AreaSlugRoute: AreaSlugRoute,
   ArticlesSlugRoute: ArticlesSlugRoute,
-  CategoryUncategorizedRoute: CategoryUncategorizedRoute,
   GallerySlugRoute: GallerySlugRoute,
   VideosSlugRoute: VideosSlugRoute,
   ArticlesIndexRoute: ArticlesIndexRoute,
