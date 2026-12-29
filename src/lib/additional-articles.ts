@@ -8,6 +8,7 @@ import { areaCityArticles } from "./article-content/area-city";
 import { areaCanalArticles } from "./article-content/area-canal";
 import { areaWestArticles } from "./article-content/area-west";
 import { qantaraArticles } from "./article-content/qantara";
+import { sharqiaArticles } from "./article-content/sharqia";
 
 // Hand-written articles, one file per group in ./article-content.
 // To add an article: append an object to the matching file (or a new file listed here).
@@ -22,14 +23,16 @@ const content = [
   ...areaCanalArticles,
   ...areaWestArticles,
   ...qantaraArticles,
+  ...sharqiaArticles,
 ];
 
 const FLEET_PHOTO_COUNT = 94; // public/fleet-001.jpeg … fleet-094.jpeg
 const UPDATED_AT = "2026-11-27";
 // Groups written later than UPDATED_AT.
-const updatedAtBySlug: Record<string, string> = Object.fromEntries(
-  qantaraArticles.map((article) => [article.slug, "2026-12-04"]),
-);
+const updatedAtBySlug: Record<string, string> = Object.fromEntries([
+  ...qantaraArticles.map((article) => [article.slug, "2026-12-04"]),
+  ...sharqiaArticles.map((article) => [article.slug, "2026-12-29"]),
+]);
 
 export const additionalArticles: LocalArticle[] = content.map((article, index) => ({
   ...article,
